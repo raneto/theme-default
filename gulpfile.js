@@ -43,7 +43,8 @@ gulp.task("vendor", function () {
     "./node_modules/sweetalert2/dist/**/*.min.*",
     "./node_modules/dompurify/dist/purify.min.js",
     "./node_modules/dompurify/dist/purify.min.js.map",
-    "./node_modules/marked/**/*.js",
+    "./node_modules/marked/lib/marked.umd.js",
+    "./node_modules/marked/lib/marked.umd.js.map",
   ];
 
   //const dest = 'themes/default/public/lib';
