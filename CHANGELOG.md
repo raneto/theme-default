@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased / v0.9.2
+
+- **[Security]** The editor escapes the page text and header fields, so a page's own markup can't add HTML to the editor, and entities such as `&amp;` are no longer changed on save
+- **[Fix]** Copy only the marked build the theme loads, with its source map
+
 ## 2026.03.18 / v0.9.1
 
 - **[Edit]** Google Analytics
