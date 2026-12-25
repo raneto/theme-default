@@ -4,6 +4,7 @@
 
 - **[Security]** The editor escapes the page text and header fields, so a page's own markup can't add HTML to the editor, and entities such as `&amp;` are no longer changed on save
 - **[Fix]** Copy only the marked build the theme loads, with its source map
+- **[Fix]** Google Analytics (`config.google_analytics_id`) loads without CSP nonces, on the login page too
 - **[Fix]** Add Page and Delete open their dialogs when editing is on without authentication (#218)
 
 ## 2026.03.18 / v0.9.1

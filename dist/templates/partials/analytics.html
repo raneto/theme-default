@@ -1,0 +1,11 @@
+{{#config.google_analytics_id}}
+<!-- Google Analytics -->
+<script
+  async
+  src="https://www.googletagmanager.com/gtag/js?id={{config.google_analytics_id}}"
+></script>
+<script
+  src="{{config.base_url}}/scripts/analytics.js"
+  data-ga-id="{{config.google_analytics_id}}"
+></script>
+{{/config.google_analytics_id}}
