@@ -33,6 +33,8 @@
             >({{category}})</span
           >{{/category}}
         </h2>
+        {{! Unescaped on purpose: Raneto escapes the excerpt itself and adds
+        only the search-query highlight span. }}
         <div class="page-excerpt">{{{excerpt}}}</div>
       </a>
       {{/searchResults}} {{/searchResults.length}} {{^searchResults.length}}

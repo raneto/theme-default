@@ -19,8 +19,8 @@
     </div>
   </footer>
 
-  {{#config.allow_editing}}
-  {{#loggedIn}}
+  {{! The same condition as the Add Page and Delete buttons }}
+  {{#canEdit}}
 
     <!-- Modal: Add Page -->
     <div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="addModalLabel">
@@ -59,8 +59,7 @@
       </div>
     </div>
 
-  {{/loggedIn}}
-  {{/config.allow_editing}}
+  {{/canEdit}}
 
   <!-- JavaScript -->
   <script src="{{config.base_url}}/lib/jquery/dist/jquery.min.js"></script>
