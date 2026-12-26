@@ -120,15 +120,20 @@
 
     // Modal: Delete Page Confirm
     $("#delete-page-confirm").click(function () {
-      var file_path = getRelativePath();
-
-      if (!isValidPath(file_path)) return;
+      // The page's own file as Raneto names it ("sub/index" on /sub/), or,
+      // with a Raneto that doesn't, the page's address, which is URL-encoded
+      var file = $(this).attr("data-file");
+      if (!file) {
+        var file_path = getRelativePath();
+        if (!isValidPath(file_path)) return;
+        file = decodeURI(file_path);
+      }
 
       $("#deleteModal").modal("hide");
       $.post(
         base_url + "/rn-delete",
         {
-          file: decodeURI(file_path),
+          file: file,
         },
         function (data) {
           if (data.status === 0) {
