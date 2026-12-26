@@ -2,6 +2,7 @@
 
 ## Unreleased / v0.9.2
 
+- **[Edit]** Keep images in a line of text inline; center only images alone in their paragraph (#272)
 - **[Fix]** Add Page is on every folder in the menu, and adds the page to that folder's path rather than one guessed from its title (#188, #385)
 - **[Fix]** The menu and home page list pages at any folder depth, not only three levels (#53, #365)
 - **[Security]** The editor escapes the page text and header fields, so a page's own markup can't add HTML to the editor, and entities such as `&amp;` are no longer changed on save

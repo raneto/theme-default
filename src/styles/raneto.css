@@ -396,10 +396,15 @@ a:hover {
   margin-bottom: 1.5rem;
 }
 
+/* Images stay in the line of text, as in Markdown, and never overflow it */
 .content img {
-  display: block;
   height: auto;
   max-width: 100%;
+}
+
+/* An image alone in its paragraph (marked by raneto.js) is a centered block */
+.content p.image-only img {
+  display: block;
   margin: 2rem auto;
 }
 

@@ -55,6 +55,17 @@
     });
   }
 
+  // A paragraph that holds one image and no text, such as ![x](a.png) or
+  // [![x](a.png)](link) on a line of its own
+  function isImageOnly(paragraph) {
+    return (
+      paragraph.textContent.trim() === "" &&
+      paragraph.querySelectorAll("img").length === 1 &&
+      paragraph.querySelectorAll("*").length ===
+        paragraph.querySelectorAll("a, img").length
+    );
+  }
+
   $(document).ready(function () {
     // Enable Highlighting and other
     // things when there is content
@@ -64,6 +75,14 @@
 
       // Add Bootstrap styling to tables
       $(".content table").addClass("table");
+
+      // Images stay in the line of text, as in Markdown; an image alone in its
+      // paragraph (or in a link alone there) is shown as a centered block
+      $(".content p").each(function () {
+        if (isImageOnly(this)) {
+          this.classList.add("image-only");
+        }
+      });
     }
 
     // Modal: Add Page Confirm
