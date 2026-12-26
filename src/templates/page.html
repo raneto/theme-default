@@ -33,6 +33,7 @@
               class="add-page"
               data-bs-toggle="modal"
               data-bs-target="#addModal"
+              data-category=""
               title="{{lang.page.addPage}}"
               aria-label="{{lang.page.addPage}}"
             >
@@ -54,8 +55,9 @@
               class="add-page"
               data-bs-toggle="modal"
               data-bs-target="#addModal"
+              data-category="{{slug}}"
               title="{{lang.page.addPage}}"
-              aria-label="{{lang.page.addPage}}"
+              aria-label="{{lang.page.addPage}}: {{title}}"
             >
               <span aria-hidden="true">&plus;</span>
             </button>

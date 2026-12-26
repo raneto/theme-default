@@ -6,7 +6,23 @@ this partial again for its own files, so the menu is as deep as the content. }}
 </li>
 {{/is_directory}} {{#is_directory}}
 <li class="page{{#active}} active{{/active}}">
-  {{title}} {{#files.length}}
+  <div class="folder-title">
+    <span>{{title}}</span>
+    {{#canEdit}}
+    <button
+      type="button"
+      class="add-page"
+      data-bs-toggle="modal"
+      data-bs-target="#addModal"
+      data-category="{{slug}}"
+      title="{{lang.page.addPage}}"
+      aria-label="{{lang.page.addPage}}: {{title}}"
+    >
+      <span aria-hidden="true">&plus;</span>
+    </button>
+    {{/canEdit}}
+  </div>
+  {{#files.length}}
   <ul>
     {{> menu-tree}}
   </ul>

@@ -834,6 +834,12 @@ a:hover {
 
 /* Page Template Styles */
 
+/* A folder in the menu: its name, with the Add Page button at the end */
+.menu .folder-title {
+  display: flex;
+  align-items: center;
+}
+
 .add-page {
   margin-left: auto;
   flex-shrink: 0;

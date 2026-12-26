@@ -81,9 +81,11 @@
           if (data.status === 0) {
             var redirect = [""];
             if (current_category !== "") {
-              redirect.push(current_category);
+              redirect = redirect.concat(
+                current_category.split("/").map(encodeURIComponent)
+              );
             }
-            redirect.push(name);
+            redirect.push(encodeURIComponent(name));
             redirect.push("edit");
             window.location = base_url + redirect.join("/");
           } else {
@@ -124,19 +126,10 @@
     });
 
     // Add Page
+    // Each button carries its folder's path; "" is the top level. Read the
+    // attribute itself: .data() would turn a folder such as "2024" into a number
     $(".add-page").click(function () {
-      var $title = $(this).closest("h5");
-      if ($title.data("isIndex")) {
-        current_category = "";
-      } else {
-        current_category = $title
-          .children()
-          .eq(0)
-          .text()
-          .trim()
-          .toLowerCase()
-          .replace(/\s+/g, "-");
-      }
+      current_category = $(this).attr("data-category") || "";
     });
 
     // Make categories clickable to expand/collapse
