@@ -51,30 +51,11 @@
         </li>
         {{/is_directory}} {{#is_directory}}
         <li class="list-group-item page">
-          {{title}} {{#files}}
+          {{title}} {{#files.length}}
           <ul>
-            {{^is_directory}}
-            <li>
-              <a href="{{config.base_url}}/{{slug}}" class="sub-page-link"
-                >{{title}}</a
-              >
-            </li>
-            {{/is_directory}} {{#is_directory}}
-            <li>
-              {{title}}
-              <ul>
-                {{#files}}
-                <li>
-                  <a href="{{config.base_url}}/{{slug}}" class="sub-page-link"
-                    >{{title}}</a
-                  >
-                </li>
-                {{/files}}
-              </ul>
-            </li>
-            {{/is_directory}}
+            {{> home-tree}}
           </ul>
-          {{/files}}
+          {{/files.length}}
         </li>
         {{/is_directory}} {{/files}}
       </ul>

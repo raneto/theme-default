@@ -1,0 +1,15 @@
+{{! The pages and folders of one folder in the sidebar menu. A folder includes
+this partial again for its own files, so the menu is as deep as the content. }}
+{{#files}} {{^is_directory}}
+<li class="page{{#active}} active{{/active}}">
+  <a href="{{config.base_url}}/{{slug}}">{{title}}</a>
+</li>
+{{/is_directory}} {{#is_directory}}
+<li class="page{{#active}} active{{/active}}">
+  {{title}} {{#files.length}}
+  <ul>
+    {{> menu-tree}}
+  </ul>
+  {{/files.length}}
+</li>
+{{/is_directory}} {{/files}}

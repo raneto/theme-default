@@ -2,6 +2,7 @@
 
 ## Unreleased / v0.9.2
 
+- **[Fix]** The menu and home page list pages at any folder depth, not only three levels (#53, #365)
 - **[Security]** The editor escapes the page text and header fields, so a page's own markup can't add HTML to the editor, and entities such as `&amp;` are no longer changed on save
 - **[Fix]** Copy only the marked build the theme loads, with its source map
 - **[Fix]** Google Analytics (`config.google_analytics_id`) loads without CSP nonces, on the login page too

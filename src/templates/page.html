@@ -68,34 +68,7 @@
             data-category-sort="{{sort}}"
             data-active="{{active}}"
           >
-            {{#files}} {{^is_directory}}
-            <li class="page{{#active}} active{{/active}}">
-              <a href="{{config.base_url}}/{{slug}}">{{title}}</a>
-            </li>
-            {{/is_directory}} {{#is_directory}}
-            <li class="page{{#active}} active{{/active}}">
-              {{title}} {{#files}}
-              <ul>
-                {{^is_directory}}
-                <li class="page{{#active}} active{{/active}}">
-                  <a href="{{config.base_url}}/{{slug}}">{{title}}</a>
-                </li>
-                {{/is_directory}} {{#is_directory}}
-                <li class="page{{#active}} active{{/active}}">
-                  {{title}}
-                  <ul>
-                    {{#files}}
-                    <li class="page{{#active}} active{{/active}}">
-                      <a href="{{config.base_url}}/{{slug}}">{{title}}</a>
-                    </li>
-                    {{/files}}
-                  </ul>
-                </li>
-                {{/is_directory}}
-              </ul>
-              {{/files}}
-            </li>
-            {{/is_directory}} {{/files}}
+            {{> menu-tree}}
           </ul>
         </li>
         {{/pages}}

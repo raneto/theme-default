@@ -1,0 +1,15 @@
+{{! The pages and folders inside a folder on the home page. A folder includes
+this partial again for its own files, so the list is as deep as the content. }}
+{{#files}} {{^is_directory}}
+<li>
+  <a href="{{config.base_url}}/{{slug}}" class="sub-page-link">{{title}}</a>
+</li>
+{{/is_directory}} {{#is_directory}}
+<li>
+  {{title}} {{#files.length}}
+  <ul>
+    {{> home-tree}}
+  </ul>
+  {{/files.length}}
+</li>
+{{/is_directory}} {{/files}}
