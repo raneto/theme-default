@@ -2,6 +2,7 @@
 
 ## Unreleased / v0.9.2
 
+- **[Fix]** A title taken from the first heading is shown once, and a header Title is no longer replaced by it (#208)
 - **[Fix]** Error pages show the menu, except to readers who must log in first (#137)
 - **[Fix]** Folder index.md pages open at their menu link, and Delete never hides a folder
 - **[Fix]** Edit on the home page opens index.md, and Edit links stay on this site (#288)

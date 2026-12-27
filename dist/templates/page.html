@@ -29,9 +29,10 @@
           </button>
         </div>
       </div>
-      {{/canEdit}} {{#meta.title}}
+      {{/canEdit}} {{! A title from the first heading is shown by the content }}
+      {{#meta.title}}{{^meta.title_from_heading}}
       <h1 class="title">{{meta.title}}</h1>
-      {{/meta.title}} {{{content}}}
+      {{/meta.title_from_heading}}{{/meta.title}} {{{content}}}
 
       <footer class="page-meta clearfix">
         {{#config.support_email}}
