@@ -1,8 +1,13 @@
 {{> header}}
 
-<div class="error">
-  <h1>{{status}}</h1>
-  <p>{{message}}</p>
+<div class="row">
+  {{> sidebar}}
+  <div class="col-sm-9">
+    <div class="error">
+      <h1>{{status}}</h1>
+      <p>{{message}}</p>
+    </div>
+  </div>
 </div>
 
 {{> footer}}
