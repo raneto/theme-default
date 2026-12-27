@@ -76,10 +76,14 @@ gulp.task("css", function () {
     .pipe(gulp.dest("./dist/public/styles"));
 });
 
-// JS (excludes editor.js which is bundled by esbuild)
+// JS (excludes editor.js and the preview.js it imports, which esbuild bundles)
 gulp.task("js", function () {
   return gulp
-    .src(["./src/scripts/*.js", "!./src/scripts/editor.js"])
+    .src([
+      "./src/scripts/*.js",
+      "!./src/scripts/editor.js",
+      "!./src/scripts/preview.js",
+    ])
     .pipe(minify_js())
     .pipe(gulp.dest("./dist/public/scripts"));
 });

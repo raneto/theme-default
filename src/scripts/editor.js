@@ -3,14 +3,19 @@ import { EditorView, keymap } from "@codemirror/view";
 import { EditorState } from "@codemirror/state";
 import { indentWithTab } from "@codemirror/commands";
 import { markdown, markdownKeymap } from "@codemirror/lang-markdown";
+import {
+  parseVariables,
+  replaceVariables,
+  resolveAgainstPage,
+} from "./preview.js";
 
 var $ = window.jQuery;
 var marked = window.marked;
 var DOMPurify = window.DOMPurify;
 
-// Configure marked for markdown rendering
+// The same Markdown options as Raneto uses for the saved page (marked's
+// defaults): a single line break doesn't start a new line
 marked.use({
-  breaks: true,
   gfm: true,
 });
 
@@ -21,13 +26,32 @@ $(document).ready(function () {
   // Cache selectors used in high-frequency event handlers
   var $preview = $(".rendered-markdown");
   var $wordCount = $(".entry-word-count");
+  // From Raneto, so the preview shows what the saved page will
+  var variables = parseVariables($textarea.attr("data-variables"));
+  var pageUrl = $textarea.attr("data-page-url") || "";
 
   // Update preview function
   function updatePreview(doc) {
     var text = doc.toString();
     try {
-      var html = DOMPurify.sanitize(marked.parse(text));
-      $preview.html(html);
+      // Sanitized into a fragment, which loads nothing, so images are only
+      // fetched once they point where the saved page's do
+      var fragment = DOMPurify.sanitize(
+        marked.parse(replaceVariables(text, variables)),
+        { RETURN_DOM_FRAGMENT: true }
+      );
+      fragment.querySelectorAll("img[src], a[href]").forEach(function (el) {
+        var attribute = el.tagName === "IMG" ? "src" : "href";
+        el.setAttribute(
+          attribute,
+          resolveAgainstPage(
+            el.getAttribute(attribute),
+            pageUrl,
+            window.location.origin
+          )
+        );
+      });
+      $preview.empty().append(fragment);
     } catch (e) {
       $preview
         .empty()

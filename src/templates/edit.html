@@ -93,7 +93,12 @@
         <label for="entry-markdown" class="visually-hidden"
           >{{lang.global.editor}}</label
         >
-        <textarea id="entry-markdown">{{content}}</textarea>
+        <textarea
+          id="entry-markdown"
+          data-page-url="{{page_url}}"
+          data-variables="{{preview_variables}}"
+        >
+{{content}}</textarea>
       </div>
     </div>
 

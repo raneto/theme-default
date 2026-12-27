@@ -28,7 +28,7 @@
   ],
   "scripts": {
     "build": "npm run gulp",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test test/",
     "gulp": "gulp default",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
