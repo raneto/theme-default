@@ -2,6 +2,7 @@
 
 ## Unreleased / v0.9.2
 
+- **[Fix]** Login returns to the page that asked for it, and success no longer shows a warning
 - **[Fix]** The editor preview shows images, links and percent-vars as the saved page does, with the same line breaks (#289, #376)
 - **[Fix]** A title taken from the first heading is shown once, and a header Title is no longer replaced by it (#208)
 - **[Fix]** Error pages show the menu, except to readers who must log in first (#137)

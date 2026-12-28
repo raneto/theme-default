@@ -31,7 +31,8 @@ jQuery(document).ready(function () {
 
     if ($(this).find(".input-error").length === 0) {
       $.post(base_url + "/rn-login", $(this).serialize(), function (data) {
-        var success = data.status === 0;
+        // Raneto answers status 1 for a login, 0 for wrong credentials
+        var success = data.status === 1;
         Swal.fire({
           icon: success ? "success" : "warning",
           title: data.message,
@@ -39,7 +40,8 @@ jQuery(document).ready(function () {
           showConfirmButton: true,
         }).then(function () {
           if (success) {
-            window.location = base_url + "/";
+            // Back to the page that asked for the login, which Raneto checks
+            window.location = data.redirect || base_url + "/";
           }
         });
       }).fail(function (jqXHR) {

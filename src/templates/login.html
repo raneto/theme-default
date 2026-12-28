@@ -82,6 +82,9 @@
           method="post"
           class="login-form"
         >
+          {{#next}}
+          <input type="hidden" name="next" value="{{next}}" />
+          {{/next}}
           <div class="form-group">
             <label class="form-label" for="form-username"
               >{{lang.login.username}}</label
