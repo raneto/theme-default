@@ -206,7 +206,7 @@
     var translations = null;
     $.getJSON(
       base_url + "/translations/" + $("html").prop("lang") + ".json",
-      null,
+      // No data argument: jQuery 4 reads a null one as a missing callback
       function (lang) {
         translations = lang;
       }
