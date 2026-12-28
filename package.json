@@ -41,12 +41,12 @@
   },
   "devDependencies": {
     "@codemirror/lang-markdown": "6.5.3",
-    "@eslint/js": "9.39.4",
+    "@eslint/js": "9.39.5",
     "bootstrap": "5.3.9",
     "codemirror": "6.0.2",
     "dompurify": "3.5.2",
     "esbuild": "0.28.2",
-    "eslint": "9.39.4",
+    "eslint": "9.39.5",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-import": "2.32.0",
     "eslint-plugin-node": "11.1.0",
@@ -61,7 +61,7 @@
     "jquery": "4.1.0",
     "marked": "18.4.4",
     "prettier": "3.10.3",
-    "sweetalert2": "11.26.31"
+    "sweetalert2": "11.26.40"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
