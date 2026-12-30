@@ -2,6 +2,7 @@
 
 ## Unreleased / v0.9.2
 
+- **[Fix]** Saving after being logged out says so and keeps the edits, to save after logging in again in a new tab
 - **[Fix]** The editor's save messages follow the site language
 - **[Fix]** Login returns to the page that asked for it, and success no longer shows a warning
 - **[Fix]** The editor preview shows images, links and percent-vars as the saved page does, with the same line breaks (#289, #376)

@@ -5,16 +5,41 @@
 
   var current_category;
 
-  // Display a status message in the edit page alert bar
-  function showEditStatus(message, alertClass) {
+  // Display a status message in the edit page alert bar, with an optional
+  // link ({ href, text }) that opens in a new tab
+  function showEditStatus(message, alertClass, link) {
     var $status = $("#edit-status");
     $status.slideUp(function () {
       $status
         .text(message)
         .removeClass()
-        .addClass("alert " + alertClass)
-        .slideDown();
+        .addClass("alert " + alertClass);
+      if (link) {
+        $status.append(
+          " ",
+          $("<a>", {
+            href: link.href,
+            target: "_blank",
+            rel: "noopener",
+            class: "alert-link",
+            text: link.text,
+          })
+        );
+      }
+      $status.slideDown();
     });
+  }
+
+  // Raneto answers a request from a logged-out browser with 401
+  function isLoggedOut(jqXHR) {
+    return jqXHR.status === 401 || jqXHR.status === 403;
+  }
+
+  // The login page, coming back to this page after the login
+  function loginUrlForThisPage() {
+    return (
+      base_url + "/login?next=" + encodeURIComponent("/" + getRelativePath())
+    );
   }
 
   // Extract the relative file path from the current URL
@@ -44,8 +69,8 @@
   }
 
   function handleAjaxError(jqXHR) {
-    if (jqXHR.status === 403) {
-      window.location = base_url + "/login";
+    if (isLoggedOut(jqXHR)) {
+      window.location = loginUrlForThisPage();
       return;
     }
     Swal.fire({
@@ -255,8 +280,20 @@
           }
         }
       ).fail(function (jqXHR) {
-        if (jqXHR.status === 403) {
-          window.location = base_url + "/login";
+        // Leaving the page would lose the text: log in in another tab, then
+        // press Save again here
+        if (isLoggedOut(jqXHR)) {
+          showEditStatus(
+            (translations && translations.edit.loggedOut) ||
+              "You were logged out, so the page is not saved yet. Log in again, then press Save.",
+            "alert-danger",
+            {
+              href: base_url + "/login",
+              text:
+                (translations && translations.edit.logInNewTab) ||
+                "Log in (opens in a new tab)",
+            }
+          );
           return;
         }
         showEditStatus(formatAjaxError(jqXHR), "alert-danger");
