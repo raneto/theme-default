@@ -105,39 +105,6 @@ $(document).ready(function () {
   // Store view instance for raneto.js save access
   $textarea.data("cmView", view);
 
-  // Cache scroll-related selectors
-  let $scroller = $(".cm-scroller");
-  let $previewContent = $(".entry-preview-content");
-  let $entryMarkdown = $(".entry-markdown");
-  let $entryPreview = $(".entry-preview");
-
-  // Sync scroll between editor and preview
-  function syncScroll() {
-    if (!$scroller.length || !$previewContent.length) {
-      return;
-    }
-
-    let sourceHeight = $scroller[0].scrollHeight - $scroller.outerHeight();
-    let targetHeight =
-      $previewContent[0].scrollHeight - $previewContent.outerHeight();
-
-    if (sourceHeight > 0) {
-      let ratio = targetHeight / sourceHeight;
-      let position = $scroller.scrollTop() * ratio;
-      $previewContent.scrollTop(position);
-    }
-  }
-
-  // Scroll event handlers
-  $scroller.on("scroll", function () {
-    syncScroll();
-    $entryMarkdown.toggleClass("scrolling", $(this).scrollTop() > 10);
-  });
-
-  $previewContent.on("scroll", function (e) {
-    $entryPreview.toggleClass("scrolling", $(e.target).scrollTop() > 10);
-  });
-
   // Initial preview update
   updatePreview(view.state.doc);
 });

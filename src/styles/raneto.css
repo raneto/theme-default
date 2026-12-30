@@ -731,21 +731,6 @@ a:hover {
 }
 
 /* Edit Page Specific */
-.entry-markdown {
-  min-height: 500px;
-  font-family: "Courier New", monospace;
-  line-height: 1.6;
-  padding: 1rem;
-  border: 2px solid var(--border-color);
-}
-
-.entry-markdown:focus {
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 0.3rem
-    color-mix(in srgb, var(--primary-color) 25%, transparent);
-  outline: none;
-}
-
 .entry-preview-content {
   padding: 1.5rem;
   min-height: 500px;

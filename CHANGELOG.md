@@ -2,6 +2,7 @@
 
 ## Unreleased / v0.9.2
 
+- **[Edit]** Remove the editor's unused scroll-sync code and styles
 - **[Edit]** Sync repo settings for eslint, prettier, editorconfig
 - **[Deps]** Upgrading eslint from v9.39.5 to v10.17.0, with the same lint rules as Raneto
 - **[Fix]** Saving after being logged out says so and keeps the edits, to save after logging in again in a new tab
