@@ -1,14 +1,14 @@
 (function ($, hljs) {
   "use strict";
 
-  var base_url = window.rn_base_url || "";
+  let base_url = window.rn_base_url || "";
 
-  var current_category;
+  let current_category;
 
   // Display a status message in the edit page alert bar, with an optional
   // link ({ href, text }) that opens in a new tab
   function showEditStatus(message, alertClass, link) {
-    var $status = $("#edit-status");
+    let $status = $("#edit-status");
     $status.slideUp(function () {
       $status
         .text(message)
@@ -44,8 +44,8 @@
 
   // Extract the relative file path from the current URL
   function getRelativePath() {
-    var pathname = window.location.pathname;
-    var base_path = base_url.replace(window.location.origin, "");
+    let pathname = window.location.pathname;
+    let base_path = base_url.replace(window.location.origin, "");
 
     if (base_path && pathname.indexOf(base_path) === 0) {
       pathname = pathname.substring(base_path.length);
@@ -58,7 +58,7 @@
 
   // Reject paths containing traversal sequences
   function isValidPath(path) {
-    var decoded = decodeURIComponent(path);
+    let decoded = decodeURIComponent(path);
     return decoded.indexOf("..") === -1 && decoded.indexOf("\0") === -1;
   }
 
@@ -112,8 +112,10 @@
 
     // Modal: Add Page Confirm
     $("#add-page-confirm").click(function () {
-      var name = $("#page-name").val().trim().replace(/\s+/g, "-");
-      if (!name) return;
+      let name = $("#page-name").val().trim().replace(/\s+/g, "-");
+      if (!name) {
+        return;
+      }
       $("#addModal").modal("hide");
       $.post(
         base_url + "/rn-add-page",
@@ -123,7 +125,7 @@
         },
         function (data) {
           if (data.status === 0) {
-            var redirect = [""];
+            let redirect = [""];
             if (current_category !== "") {
               redirect = redirect.concat(
                 current_category.split("/").map(encodeURIComponent)
@@ -147,10 +149,12 @@
     $("#delete-page-confirm").click(function () {
       // The page's own file as Raneto names it ("sub/index" on /sub/), or,
       // with a Raneto that doesn't, the page's address, which is URL-encoded
-      var file = $(this).attr("data-file");
+      let file = $(this).attr("data-file");
       if (!file) {
-        var file_path = getRelativePath();
-        if (!isValidPath(file_path)) return;
+        let file_path = getRelativePath();
+        if (!isValidPath(file_path)) {
+          return;
+        }
         file = decodeURI(file_path);
       }
 
@@ -194,7 +198,7 @@
       }
 
       // Find the collapse toggle link in this category
-      var collapseLink = $(this).find(
+      let collapseLink = $(this).find(
         ".category-title-text a[data-bs-toggle='collapse']"
       );
       if (collapseLink.length) {
@@ -205,8 +209,10 @@
     // New Category
     $("#newCategory").on("keydown", function (e) {
       if (e.key === "Enter") {
-        var category = $(this).val().trim().toLowerCase().replace(/\s+/g, "-");
-        if (!category) return;
+        let category = $(this).val().trim().toLowerCase().replace(/\s+/g, "-");
+        if (!category) {
+          return;
+        }
         $.post(
           base_url + "/rn-add-category",
           {
@@ -222,13 +228,13 @@
     // Close Edit
     $(".close-edit").click(function () {
       // Remove the trailing "/edit"
-      var the_arr = window.location.href.split("/");
+      let the_arr = window.location.href.split("/");
       the_arr.pop();
       window.location = the_arr.join("/");
     });
 
     // Load translations (used for save status messages)
-    var translations = null;
+    let translations = null;
     $.getJSON(
       base_url + "/translations/" + $("html").prop("lang") + ".json",
       // No data argument: jQuery 4 reads a null one as a missing callback
@@ -241,18 +247,20 @@
 
     // Save Page
     $(".save-page").click(function () {
-      var pathname = getRelativePath();
+      let pathname = getRelativePath();
 
       // Remove trailing /edit
       if (pathname.endsWith("/edit")) {
         pathname = pathname.substring(0, pathname.length - 5);
       }
 
-      if (!isValidPath(pathname)) return;
+      if (!isValidPath(pathname)) {
+        return;
+      }
 
       // Save CodeMirror content back to textarea
-      var $textarea = $("#entry-markdown");
-      var cmView = $textarea.data("cmView");
+      let $textarea = $("#entry-markdown");
+      let cmView = $textarea.data("cmView");
       if (cmView) {
         $textarea.val(cmView.state.doc.toString());
       }
@@ -267,10 +275,10 @@
           meta_sort: $("#entry-metainfo-sort").val(),
         },
         function (data) {
-          var savedMsg = translations
+          let savedMsg = translations
             ? translations.edit.pageSaved
             : "Page saved";
-          var errorMsg = translations
+          let errorMsg = translations
             ? translations.edit.pageSaveError
             : "Error saving page";
           if (data.status === 0) {

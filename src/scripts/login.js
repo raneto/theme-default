@@ -1,10 +1,10 @@
 jQuery(document).ready(function () {
   "use strict";
 
-  var base_url = window.rn_base_url || "";
+  let base_url = window.rn_base_url || "";
 
   // Focus on username field on load
-  var usernameField = document.getElementById("form-username");
+  let usernameField = document.getElementById("form-username");
   if (usernameField) {
     usernameField.focus();
   }
@@ -32,20 +32,21 @@ jQuery(document).ready(function () {
     if ($(this).find(".input-error").length === 0) {
       $.post(base_url + "/rn-login", $(this).serialize(), function (data) {
         // Raneto answers status 1 for a login, 0 for wrong credentials
-        var success = data.status === 1;
+        let success = data.status === 1;
         Swal.fire({
           icon: success ? "success" : "warning",
           title: data.message,
           timer: success ? 1000 : null,
           showConfirmButton: true,
-        }).then(function () {
-          if (success) {
-            // Back to the page that asked for the login, which Raneto checks
-            window.location = data.redirect || base_url + "/";
-          }
+          didClose: function () {
+            if (success) {
+              // Back to the page that asked for the login, which Raneto checks
+              window.location = data.redirect || base_url + "/";
+            }
+          },
         });
       }).fail(function (jqXHR) {
-        var msg = jqXHR.status
+        let msg = jqXHR.status
           ? "Error: " + jqXHR.status + " " + jqXHR.statusText
           : "Network error. Please check your connection.";
         Swal.fire({

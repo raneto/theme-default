@@ -2,6 +2,8 @@
 
 ## Unreleased / v0.9.2
 
+- **[Edit]** Sync repo settings for eslint, prettier, editorconfig
+- **[Deps]** Upgrading eslint from v9.39.5 to v10.17.0, with the same lint rules as Raneto
 - **[Fix]** Saving after being logged out says so and keeps the edits, to save after logging in again in a new tab
 - **[Fix]** The editor's save messages follow the site language
 - **[Fix]** Login returns to the page that asked for it, and success no longer shows a warning

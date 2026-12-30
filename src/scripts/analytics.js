@@ -2,9 +2,11 @@
 // works under a Content Security Policy without nonces. The measurement ID
 // comes from the data-ga-id attribute on this script's tag.
 (function () {
-  var scriptElement = document.currentScript;
-  var id = scriptElement && scriptElement.dataset.gaId;
-  if (!id) return;
+  let scriptElement = document.currentScript;
+  let id = scriptElement && scriptElement.dataset.gaId;
+  if (!id) {
+    return;
+  }
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () {

@@ -3,7 +3,7 @@
 // The actual value is set via a data attribute on the script tag
 (function () {
   // Get the script element
-  var scriptElement =
+  let scriptElement =
     document.currentScript || document.querySelector("script[data-base-url]");
 
   // Get base URL from data attribute
@@ -28,19 +28,19 @@
   // Handle collapsible menus after DOM is loaded
   document.addEventListener("DOMContentLoaded", function () {
     // Handle category titles
-    var categoryTitles = document.querySelectorAll(
+    let categoryTitles = document.querySelectorAll(
       "h5.category-title[data-collapsible]"
     );
     categoryTitles.forEach(function (titleElement) {
-      var isCollapsible = titleElement.dataset.collapsible === "true";
-      var categorySort = titleElement.dataset.categorySort;
-      var title = titleElement.dataset.title;
-      var titleTextSpan = titleElement.querySelector(".category-title-text");
+      let isCollapsible = titleElement.dataset.collapsible === "true";
+      let categorySort = titleElement.dataset.categorySort;
+      let title = titleElement.dataset.title;
+      let titleTextSpan = titleElement.querySelector(".category-title-text");
 
       if (titleTextSpan && title) {
         if (isCollapsible && categorySort) {
           // Create collapsible link
-          var link = document.createElement("a");
+          let link = document.createElement("a");
           link.href = "#category_" + categorySort;
           link.setAttribute("data-bs-toggle", "collapse");
           link.textContent = title;
@@ -53,13 +53,13 @@
     });
 
     // Handle collapsible menu lists
-    var collapsibleMenus = document.querySelectorAll(
+    let collapsibleMenus = document.querySelectorAll(
       "ul.pages[data-collapsible]"
     );
     collapsibleMenus.forEach(function (menu) {
-      var isCollapsible = menu.dataset.collapsible === "true";
-      var categorySort = menu.dataset.categorySort;
-      var isActive = menu.dataset.active === "true";
+      let isCollapsible = menu.dataset.collapsible === "true";
+      let categorySort = menu.dataset.categorySort;
+      let isActive = menu.dataset.active === "true";
 
       if (isCollapsible) {
         menu.classList.add("collapse");

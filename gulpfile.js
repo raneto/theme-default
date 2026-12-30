@@ -1,10 +1,10 @@
 // Modules
-import gulp from "gulp";
+import { dest, series, src, task } from "gulp";
 import minify_js from "gulp-uglify";
 import minify_css from "gulp-clean-css";
-import { execSync } from "child_process";
-import { readFileSync } from "fs";
-import { Transform } from "stream";
+import { execSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { Transform } from "node:stream";
 //import minify_html from 'gulp-htmlmin';
 
 // Read the installed version of an npm package
@@ -34,7 +34,7 @@ function replaceVersions() {
 }
 
 // Vendor Files - Includes CSS, JS, and Images
-gulp.task("vendor", function () {
+task("vendor", function () {
   const source = [
     "./node_modules/jquery/dist/**/*.min.js",
     "./node_modules/bootstrap/dist/css/**/*.min.css*",
@@ -47,49 +47,45 @@ gulp.task("vendor", function () {
     "./node_modules/marked/lib/marked.umd.js.map",
   ];
 
-  //const dest = 'themes/default/public/lib';
-  const dest = "./dist/public/lib";
-
-  return gulp.src(source, { base: "./node_modules" }).pipe(gulp.dest(dest));
+  return src(source, { base: "./node_modules" }).pipe(
+    dest("./dist/public/lib")
+  );
 });
 
 // HTML
-gulp.task("html-templates", function () {
+task("html-templates", function () {
   return (
-    gulp
-      .src("./src/templates/**/*.html")
+    src("./src/templates/**/*.html")
       // Cannot use due to Mustache/Hogan
       // .pipe(minify_html({
       //   collapseWhitespace: true,
       //   removeComments: true
       // }))
       .pipe(replaceVersions())
-      .pipe(gulp.dest("./dist/templates"))
+      .pipe(dest("./dist/templates"))
   );
 });
 
 // CSS
-gulp.task("css", function () {
-  return gulp
-    .src(["./src/styles/*.css"])
+task("css", function () {
+  return src(["./src/styles/*.css"])
     .pipe(minify_css())
-    .pipe(gulp.dest("./dist/public/styles"));
+    .pipe(dest("./dist/public/styles"));
 });
 
 // JS (excludes editor.js and the preview.js it imports, which esbuild bundles)
-gulp.task("js", function () {
-  return gulp
-    .src([
-      "./src/scripts/*.js",
-      "!./src/scripts/editor.js",
-      "!./src/scripts/preview.js",
-    ])
+task("js", function () {
+  return src([
+    "./src/scripts/*.js",
+    "!./src/scripts/editor.js",
+    "!./src/scripts/preview.js",
+  ])
     .pipe(minify_js())
-    .pipe(gulp.dest("./dist/public/scripts"));
+    .pipe(dest("./dist/public/scripts"));
 });
 
 // Bundle editor.js with CodeMirror 6 dependencies
-gulp.task("esbuild", function (done) {
+task("esbuild", function (done) {
   execSync(
     "npx esbuild src/scripts/editor.js --bundle --minify --format=iife --outfile=dist/public/scripts/editor.js",
     { stdio: "inherit" }
@@ -98,7 +94,7 @@ gulp.task("esbuild", function (done) {
 });
 
 // Bundle highlight.js into a versioned directory
-gulp.task("esbuild-hljs", function (done) {
+task("esbuild-hljs", function (done) {
   const version = getPackageVersion("highlight.js");
   execSync(
     `npx esbuild node_modules/highlight.js/lib/common.js --bundle --minify --format=iife --global-name=hljs --outfile=dist/public/lib/highlight.js/${version}/highlight.min.js`,
@@ -108,15 +104,16 @@ gulp.task("esbuild-hljs", function (done) {
 });
 
 // Static Files
-gulp.task("static", function () {
-  return gulp
-    .src("./src/static/**/*", { encoding: false, base: "./src/static" })
-    .pipe(gulp.dest("./dist/public"));
+task("static", function () {
+  return src("./src/static/**/*", {
+    encoding: false,
+    base: "./src/static",
+  }).pipe(dest("./dist/public"));
 });
 // Default
-gulp.task(
+task(
   "default",
-  gulp.series([
+  series([
     "vendor",
     "html-templates",
     "css",
