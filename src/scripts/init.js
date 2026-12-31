@@ -25,51 +25,43 @@
     document.documentElement.setAttribute("dir", "rtl");
   }
 
-  // Handle collapsible menus after DOM is loaded
+  // The sidebar menu's categories, after the DOM is loaded. When collapsible,
+  // each title opens and closes its own list of pages; the category of the
+  // page being read starts open. Ids come from the category's place in the
+  // menu: categories often share a sort value.
   document.addEventListener("DOMContentLoaded", function () {
-    // Handle category titles
-    let categoryTitles = document.querySelectorAll(
-      "h5.category-title[data-collapsible]"
-    );
-    categoryTitles.forEach(function (titleElement) {
-      let isCollapsible = titleElement.dataset.collapsible === "true";
-      let categorySort = titleElement.dataset.categorySort;
+    let categories = document.querySelectorAll(".menu > li.category");
+    categories.forEach(function (category, index) {
+      let titleElement = category.querySelector("h5.category-title");
+      let titleTextSpan = category.querySelector(".category-title-text");
+      let menu = category.querySelector("ul.pages");
+      if (!titleElement || !titleTextSpan || !menu) {
+        return;
+      }
       let title = titleElement.dataset.title;
-      let titleTextSpan = titleElement.querySelector(".category-title-text");
 
-      if (titleTextSpan && title) {
-        if (isCollapsible && categorySort) {
-          // Create collapsible link
-          let link = document.createElement("a");
-          link.href = "#category_" + categorySort;
-          link.setAttribute("data-bs-toggle", "collapse");
-          link.textContent = title;
-          titleTextSpan.appendChild(link);
-        } else {
-          // Just show the title text
-          titleTextSpan.textContent = title;
-        }
+      if (titleElement.dataset.collapsible !== "true") {
+        titleTextSpan.textContent = title;
+        return;
       }
-    });
 
-    // Handle collapsible menu lists
-    let collapsibleMenus = document.querySelectorAll(
-      "ul.pages[data-collapsible]"
-    );
-    collapsibleMenus.forEach(function (menu) {
-      let isCollapsible = menu.dataset.collapsible === "true";
-      let categorySort = menu.dataset.categorySort;
-      let isActive = menu.dataset.active === "true";
-
-      if (isCollapsible) {
-        menu.classList.add("collapse");
-        if (isActive) {
-          menu.classList.add("show");
-        }
-        if (categorySort) {
-          menu.setAttribute("id", "category_" + categorySort);
-        }
+      let id = "category_" + index;
+      let isOpen = menu.dataset.active === "true";
+      menu.id = id;
+      menu.classList.add("collapse");
+      if (isOpen) {
+        menu.classList.add("show");
       }
+
+      // Bootstrap keeps aria-expanded up to date after the first toggle
+      let link = document.createElement("a");
+      link.href = "#" + id;
+      link.setAttribute("role", "button");
+      link.setAttribute("data-bs-toggle", "collapse");
+      link.setAttribute("aria-controls", id);
+      link.setAttribute("aria-expanded", String(isOpen));
+      link.textContent = title;
+      titleTextSpan.appendChild(link);
     });
   });
 })();
