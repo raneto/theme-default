@@ -2,6 +2,7 @@
 
 ## Unreleased / v0.9.2
 
+- **[Fix]** Pages pass the WCAG 2.2 AA checks: darker teal buttons and text, underlined links in page text, and a label for the editor
 - **[Fix]** Each menu category opens and closes on its own, and the menu and the Google sign-in link have labels
 - **[Edit]** Remove the editor's unused scroll-sync code and styles
 - **[Edit]** Sync repo settings for eslint, prettier, editorconfig

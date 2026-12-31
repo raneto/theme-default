@@ -5,8 +5,8 @@
   --primary-light: #81e6d9; /* Light accent */
   --primary-lighter: #e6fffa; /* Very light teal background */
 
-  --secondary-color: #319795;
-  --accent-color: #38b2ac;
+  --secondary-color: #287d7b; /* 4.5:1 or more with white */
+  --accent-color: #2a7f62; /* 4.5:1 or more with white */
 
   --dark-color: #1a202c;
   --light-color: #f7fafc;
@@ -394,6 +394,12 @@ a:hover {
 .content ol {
   line-height: 1.8;
   margin-bottom: 1.5rem;
+}
+
+/* Links in a page's text are underlined, so they stand out without color */
+.content :is(p, li, td, th, blockquote, dd) a,
+.rendered-markdown :is(p, li, td, th, blockquote, dd) a {
+  text-decoration: underline;
 }
 
 /* Images stay in the line of text, as in Markdown, and never overflow it */

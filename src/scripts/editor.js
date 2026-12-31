@@ -79,6 +79,10 @@ $(document).ready(function () {
     keymap.of([...markdownKeymap, indentWithTab]),
     EditorView.lineWrapping,
     EditorState.tabSize.of(2),
+    // The hidden textarea's label names the editor for screen readers
+    EditorView.contentAttributes.of({
+      "aria-label": $("label[for='entry-markdown']").text().trim(),
+    }),
     EditorView.updateListener.of(function (update) {
       if (update.docChanged) {
         updatePreview(update.state.doc);
