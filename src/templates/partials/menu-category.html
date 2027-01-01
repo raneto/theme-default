@@ -1,0 +1,54 @@
+{{! One category of the sidebar menu: its title, Add page button and pages }}
+<li class="category {{#active}} active{{/active}}">
+  {{#is_index}}
+  <h5
+    class="category-title"
+    data-collapsible="{{config.menu_on_page_collapsible}}"
+    data-title="{{lang.global.mainArticles}}"
+    data-is-index="true"
+  >
+    <span class="category-title-text"></span>
+    {{#canEdit}}
+    <button
+      type="button"
+      class="add-page"
+      data-bs-toggle="modal"
+      data-bs-target="#addModal"
+      data-category=""
+      title="{{lang.page.addPage}}"
+      aria-label="{{lang.page.addPage}}"
+    >
+      <span aria-hidden="true">&plus;</span>
+    </button>
+    {{/canEdit}}
+  </h5>
+  {{/is_index}} {{^is_index}}
+  <h5
+    class="category-title"
+    data-collapsible="{{config.menu_on_page_collapsible}}"
+    data-title="{{title}}"
+  >
+    <span class="category-title-text"></span>
+    {{#canEdit}}
+    <button
+      type="button"
+      class="add-page"
+      data-bs-toggle="modal"
+      data-bs-target="#addModal"
+      data-category="{{slug}}"
+      title="{{lang.page.addPage}}"
+      aria-label="{{lang.page.addPage}}: {{title}}"
+    >
+      <span aria-hidden="true">&plus;</span>
+    </button>
+    {{/canEdit}}
+  </h5>
+  {{/is_index}}
+  <ul
+    class="pages"
+    data-collapsible="{{config.menu_on_page_collapsible}}"
+    data-active="{{active}}"
+  >
+    {{> menu-tree}}
+  </ul>
+</li>
