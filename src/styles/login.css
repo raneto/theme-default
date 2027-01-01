@@ -17,7 +17,7 @@ body.page-login {
 }
 
 .login-box {
-  background: #fff;
+  background: var(--surface-color);
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius);
   padding: 2.25rem;
@@ -81,7 +81,7 @@ body.page-login {
 .google-signin {
   width: 100%;
   padding: 0.75rem 1.5rem;
-  background: #fff;
+  background: var(--surface-color);
   border: 2px solid var(--border-color);
   color: var(--body-color);
   font-weight: 600;
@@ -96,7 +96,7 @@ body.page-login {
 .google-signin:hover {
   background: var(--light-color);
   border-color: var(--primary-color);
-  color: var(--primary-color);
+  color: var(--primary-text);
   text-decoration: none;
 }
 
@@ -117,7 +117,7 @@ body.page-login {
 }
 
 .divider span {
-  background: #fff;
+  background: var(--surface-color);
   padding: 0 1rem;
   position: relative;
   color: var(--body-color);

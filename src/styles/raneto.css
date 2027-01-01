@@ -16,24 +16,98 @@
   --hover-bg: #e8ecf1;
   --highlight-color: #fff3cd;
 
+  /* The page and the boxes on it */
+  --surface-color: #fff;
+  /* Text in the theme's teal on the page, such as links */
+  --primary-text: var(--primary-color);
+  --primary-text-hover: var(--primary-dark);
+  /* Text on a teal tint, such as the open menu category */
+  --emphasis-text: var(--primary-dark);
+  /* Text that says less, such as the page's date */
+  --muted-text: var(--secondary-color);
+
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
   --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
   --border-radius: 0.5rem;
 }
 
+/* Dark mode follows the system setting. Teal backgrounds with white text,
+   such as the header and buttons, stay as they are; every text color here
+   has 4.5:1 or more on the backgrounds it is used on */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --dark-color: #edf2f7;
+    --light-color: #232b38;
+    --body-color: #cbd5e0;
+    --border-color: #3b4554;
+    --hover-bg: #2d3748;
+    --highlight-color: #744210;
+    --primary-lighter: #1d4044;
+
+    --surface-color: #1a202c;
+    --sidebar-bg: var(--surface-color);
+    --primary-text: #4fd1c5;
+    --primary-text-hover: #81e6d9;
+    --emphasis-text: #b2f5ea;
+    --muted-text: #81e6d9;
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
+
+    /* Bootstrap's own parts: forms, menus, dialogs and alerts */
+    --bs-body-color: var(--body-color);
+    --bs-body-color-rgb: 203, 213, 224;
+    --bs-body-bg: var(--surface-color);
+    --bs-body-bg-rgb: 26, 32, 44;
+    --bs-emphasis-color: #fff;
+    --bs-emphasis-color-rgb: 255, 255, 255;
+    --bs-secondary-color: rgba(203, 213, 224, 0.75);
+    --bs-secondary-color-rgb: 203, 213, 224;
+    --bs-secondary-bg: var(--hover-bg);
+    --bs-tertiary-color: rgba(203, 213, 224, 0.5);
+    --bs-tertiary-bg: var(--light-color);
+    --bs-border-color: var(--border-color);
+    --bs-border-color-translucent: rgba(255, 255, 255, 0.15);
+    --bs-code-color: #e685b5;
+    --bs-success-text-emphasis: #75b798;
+    --bs-success-bg-subtle: #051b11;
+    --bs-success-border-subtle: #0f5132;
+    --bs-danger-text-emphasis: #ea868f;
+    --bs-danger-bg-subtle: #2c0b0e;
+    --bs-danger-border-subtle: #842029;
+    --bs-form-invalid-color: #ea868f;
+    --bs-form-invalid-border-color: #ea868f;
+    --bs-btn-close-filter: invert(1) grayscale(100%) brightness(200%);
+  }
+
+  /* SweetAlert2's messages */
+  .swal2-container {
+    --swal2-background: var(--surface-color);
+    --swal2-color: var(--body-color);
+    --swal2-footer-border-color: var(--border-color);
+    --swal2-input-background: var(--light-color);
+    --swal2-validation-message-background: var(--light-color);
+    --swal2-validation-message-color: var(--body-color);
+    --swal2-timer-progress-bar-default-background: rgba(255, 255, 255, 0.7);
+  }
+}
+
 body {
   color: var(--body-color);
-  background-color: #ffffff;
+  background-color: var(--surface-color);
 }
 
 a {
   text-decoration: none;
-  color: var(--primary-color);
+  color: var(--primary-text);
 }
 
 a:hover {
-  color: var(--primary-dark);
+  color: var(--primary-text-hover);
 }
 
 /* Header */
@@ -71,13 +145,13 @@ a:hover {
 }
 
 .header .search-form .form-control {
-  background: rgba(255, 255, 255, 0.95);
+  background: color-mix(in srgb, var(--surface-color) 95%, transparent);
   border: 2px solid rgba(255, 255, 255, 0.3);
   padding: 0.625rem 1.25rem;
 }
 
 .header .search-form .form-control:focus {
-  background: #fff;
+  background: var(--surface-color);
   box-shadow: 0 0 0 0.3rem rgba(255, 255, 255, 0.3);
   border-color: #fff;
 }
@@ -147,7 +221,7 @@ a:hover {
   background: transparent;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: var(--primary-color);
+  color: var(--primary-text);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -158,17 +232,17 @@ a:hover {
 }
 
 .menu .category-title > a:hover {
-  color: var(--primary-color);
+  color: var(--primary-text);
 }
 
 .menu .category.active .category-title {
   background: var(--primary-lighter);
-  color: var(--primary-dark);
+  color: var(--emphasis-text);
   border-left: 3px solid var(--primary-dark);
 }
 
 .menu .category.active .category-title > a {
-  color: var(--primary-dark);
+  color: var(--emphasis-text);
   font-weight: 800;
 }
 
@@ -186,8 +260,8 @@ a:hover {
 
 .menu .page:hover a,
 .menu .page a:focus-visible {
-  background: #fff;
-  color: var(--primary-color);
+  background: var(--surface-color);
+  color: var(--primary-text);
   border-left-color: var(--primary-light);
   box-shadow: var(--shadow-sm);
 }
@@ -205,7 +279,7 @@ a:hover {
   margin-bottom: 1rem;
   padding: 0.625rem 1rem;
   border: 2px solid var(--primary-light);
-  background: #fff;
+  background: var(--surface-color);
 }
 
 #newCategory:focus {
@@ -218,7 +292,11 @@ a:hover {
 .jumbotron {
   padding: 3rem 2rem;
   margin-bottom: 2rem;
-  background: color-mix(in srgb, var(--primary-color) 10%, #fff);
+  background: color-mix(
+    in srgb,
+    var(--primary-color) 10%,
+    var(--surface-color)
+  );
 }
 
 .jumbotron .search-form .form-control {
@@ -228,7 +306,7 @@ a:hover {
 }
 
 #login-username {
-  color: var(--light-color);
+  color: #fff;
 }
 
 #home-search {
@@ -252,8 +330,8 @@ a:hover {
 }
 
 .jumbotron .search-form .btn:hover {
-  background: var(--dark-color);
-  border-color: var(--dark-color);
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
 }
 
@@ -288,7 +366,7 @@ a:hover {
 }
 
 .home-categories .card {
-  background: #fff;
+  background: var(--surface-color);
   border: 1px solid var(--primary-color);
   border-radius: var(--border-radius);
   height: 100%;
@@ -308,8 +386,8 @@ a:hover {
   padding: 1rem 1.25rem;
   font-size: 1.125rem;
   font-weight: 700;
-  color: var(--primary-dark);
-  background: color-mix(in srgb, var(--primary-color) 8%, #fff);
+  color: var(--emphasis-text);
+  background: color-mix(in srgb, var(--primary-color) 8%, var(--surface-color));
   letter-spacing: -0.3px;
 }
 
@@ -342,7 +420,7 @@ a:hover {
   background: var(--primary-lighter);
   border-left-color: var(--primary-color);
   padding-left: 1.5rem;
-  color: var(--primary-dark);
+  color: var(--emphasis-text);
   text-decoration: none;
 }
 
@@ -359,7 +437,7 @@ a:hover {
 
 .home-categories .sub-page-link:hover {
   background: var(--primary-lighter);
-  color: var(--primary-dark);
+  color: var(--emphasis-text);
   padding-left: 1rem;
 }
 
@@ -367,7 +445,7 @@ a:hover {
 .content {
   padding: 2rem;
   margin: 1.5rem 0;
-  background: #fff;
+  background: var(--surface-color);
 }
 
 .content .title {
@@ -433,7 +511,7 @@ a:hover {
 .content code {
   padding: 0.25rem 0.5rem;
   background: var(--primary-lighter);
-  color: var(--primary-dark);
+  color: var(--emphasis-text);
   font-weight: 600;
 }
 
@@ -502,17 +580,17 @@ a:hover {
   margin-top: 2rem;
   padding-top: 1.5rem;
   border-top: 2px solid var(--border-color);
-  color: var(--secondary-color);
+  color: var(--muted-text);
 }
 
 .content .page-meta a {
-  color: var(--primary-color);
+  color: var(--primary-text);
   font-weight: 600;
-  border-bottom: 2px dotted var(--primary-color);
+  border-bottom: 2px dotted var(--primary-text);
 }
 
 .content .page-meta a:hover {
-  color: var(--primary-dark);
+  color: var(--primary-text-hover);
   border-bottom-style: solid;
   text-decoration: none;
 }
@@ -640,7 +718,7 @@ a:hover {
   display: block;
   padding: 1rem 1.25rem;
   margin-bottom: 1rem;
-  background: #fff;
+  background: var(--surface-color);
   border: 1px solid var(--border-color);
   border-left: 3px solid var(--primary-color);
   text-decoration: none;
@@ -678,7 +756,7 @@ a:hover {
   background: var(--highlight-color);
   padding: 0;
   font-weight: 600;
-  color: var(--primary-dark);
+  color: var(--emphasis-text);
 }
 
 /* Error Page */
@@ -689,7 +767,7 @@ a:hover {
 
 .error h1 {
   font-weight: 800;
-  color: var(--primary-color);
+  color: var(--primary-text);
   margin-bottom: 1.5rem;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
@@ -756,7 +834,7 @@ a:hover {
 }
 
 .entry-word-count {
-  color: var(--secondary-color);
+  color: var(--muted-text);
   font-weight: 600;
   margin-bottom: 1rem;
 }
