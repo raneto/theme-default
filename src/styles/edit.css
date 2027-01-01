@@ -1,5 +1,12 @@
 /* Edit Template Styles */
 
+/* No smooth scrolling on the editor page. Safari jumps to the top when the
+   editor takes focus and CodeMirror scrolls back; scrolling back smoothly
+   leaves the first click in a long page on the wrong line */
+:root:has(#entry-markdown) {
+  scroll-behavior: auto;
+}
+
 #edit-status {
   display: none;
 }
