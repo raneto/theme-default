@@ -62,12 +62,6 @@
     return decoded.indexOf("..") === -1 && decoded.indexOf("\0") === -1;
   }
 
-  function formatAjaxError(jqXHR) {
-    return jqXHR.status
-      ? "Error: " + jqXHR.status + " " + jqXHR.statusText
-      : "Network error. Please check your connection.";
-  }
-
   function handleAjaxError(jqXHR) {
     if (isLoggedOut(jqXHR)) {
       window.location = loginUrlForThisPage();
@@ -75,7 +69,7 @@
     }
     Swal.fire({
       icon: "error",
-      title: formatAjaxError(jqXHR),
+      title: window.rn_ajax_error_message(jqXHR),
       showConfirmButton: true,
     });
   }
@@ -304,7 +298,7 @@
           );
           return;
         }
-        showEditStatus(formatAjaxError(jqXHR), "alert-danger");
+        showEditStatus(window.rn_ajax_error_message(jqXHR), "alert-danger");
       });
     });
   });

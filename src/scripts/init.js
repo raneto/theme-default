@@ -19,6 +19,13 @@
     window.rn_csp_nonce = scriptElement.dataset.cspNonce;
   }
 
+  // The message for a request to Raneto that failed, from jQuery's jqXHR
+  window.rn_ajax_error_message = function (jqXHR) {
+    return jqXHR.status
+      ? "Error: " + jqXHR.status + " " + jqXHR.statusText
+      : "Network error. Please check your connection.";
+  };
+
   // The sidebar menu's categories, after the DOM is loaded. When collapsible,
   // each title opens and closes its own list of pages; the category of the
   // page being read starts open. Ids come from the category's place in the
