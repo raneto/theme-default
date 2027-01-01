@@ -43,9 +43,15 @@
       href="{{config.base_url}}/lib/bootstrap/dist/css/bootstrap.rtl.min.css"
     />
     {{/config.rtl_layout}}
+    {{! Code colors follow the system's light or dark setting }}
     <link
       rel="stylesheet"
       href="{{config.base_url}}/lib/highlight.js/styles/a11y-light.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="{{config.base_url}}/lib/highlight.js/styles/a11y-dark.min.css"
+      media="(prefers-color-scheme: dark)"
     />
     <script
       src="{{config.base_url}}/scripts/init.js"

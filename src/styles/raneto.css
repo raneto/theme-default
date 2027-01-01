@@ -452,6 +452,18 @@ a:hover {
   font-weight: normal;
 }
 
+/* With the system set to dark, code blocks take a11y-dark's colors, which the
+   header loads then */
+@media (prefers-color-scheme: dark) {
+  .content pre {
+    background: #2b2b2b;
+  }
+
+  .content pre code {
+    color: #f8f8f2;
+  }
+}
+
 .content blockquote {
   border-left: 3px solid var(--primary-color);
   margin: 2rem 0;

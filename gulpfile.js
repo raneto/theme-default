@@ -3,8 +3,9 @@ import { dest, series, src, task } from "gulp";
 import minify_js from "gulp-uglify";
 import minify_css from "gulp-clean-css";
 import { execSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, rmSync } from "node:fs";
 import { Transform } from "node:stream";
+import { VENDOR_FILES } from "./vendor-files.js";
 //import minify_html from 'gulp-htmlmin';
 
 // Read the installed version of an npm package
@@ -33,19 +34,11 @@ function replaceVersions() {
   });
 }
 
-// Vendor Files - Includes CSS, JS, and Images
+// Vendor Files - only those the templates load. The folder is emptied first,
+// so files from older builds and versions are not left behind
 task("vendor", function () {
-  const source = [
-    "./node_modules/jquery/dist/**/*.min.js",
-    "./node_modules/bootstrap/dist/css/**/*.min.css*",
-    "./node_modules/bootstrap/dist/js/**/bootstrap*.min.js*",
-    "./node_modules/highlight.js/styles/**/*.min.css",
-    "./node_modules/sweetalert2/dist/**/*.min.*",
-    "./node_modules/dompurify/dist/purify.min.js",
-    "./node_modules/dompurify/dist/purify.min.js.map",
-    "./node_modules/marked/lib/marked.umd.js",
-    "./node_modules/marked/lib/marked.umd.js.map",
-  ];
+  rmSync("./dist/public/lib", { recursive: true, force: true });
+  const source = VENDOR_FILES.map((file) => `./node_modules/${file}`);
 
   return src(source, { base: "./node_modules" }).pipe(
     dest("./dist/public/lib")
