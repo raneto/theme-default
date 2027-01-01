@@ -1,4 +1,4 @@
-// Initialize Raneto base URL and RTL support
+// Initialize Raneto base URL
 // This variable is used by other scripts to construct proper URLs
 // The actual value is set via a data attribute on the script tag
 (function () {
@@ -17,12 +17,6 @@
   // Expose CSP nonce for libraries that inject inline styles (e.g. CodeMirror)
   if (scriptElement && scriptElement.dataset.cspNonce) {
     window.rn_csp_nonce = scriptElement.dataset.cspNonce;
-  }
-
-  // Handle RTL layout
-  // Apply RTL if the data-rtl attribute is "true"
-  if (scriptElement && scriptElement.dataset.rtl === "true") {
-    document.documentElement.setAttribute("dir", "rtl");
   }
 
   // The sidebar menu's categories, after the DOM is loaded. When collapsible,

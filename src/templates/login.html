@@ -1,5 +1,8 @@
 <!doctype html>
-<html lang="{{config.locale}}">
+<html
+  lang="{{config.locale}}"
+  dir="{{#config.rtl_layout}}rtl{{/config.rtl_layout}}{{^config.rtl_layout}}ltr{{/config.rtl_layout}}"
+>
   <head>
     <meta charset="utf-8" />
     <title>{{lang.login.login}} - {{config.site_title}}</title>
@@ -136,7 +139,6 @@
     <script
       src="{{config.base_url}}/scripts/init.js"
       data-base-url="{{config.base_url}}"
-      data-rtl="{{config.rtl_layout}}"
     ></script>
     <script src="{{config.base_url}}/lib/jquery/dist/jquery.min.js"></script>
     <script src="{{config.base_url}}/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

@@ -2,6 +2,7 @@
 
 ## Unreleased / v0.9.2
 
+- **[Fix]** Right-to-left pages (config.rtl_layout) are set in the HTML, with no script needed
 - **[Fix]** The menu hides an empty "Main articles" category, except from editors, who use its Add page button
 - **[Add]** Browser tests run in Firefox and WebKit too
 - **[Fix]** Pages pass the WCAG 2.2 AA checks: darker teal buttons and text, underlined links in page text, and a label for the editor
