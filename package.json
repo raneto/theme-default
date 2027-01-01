@@ -48,7 +48,7 @@
     "@eslint/js": "10.0.1",
     "bootstrap": "5.3.9",
     "codemirror": "6.0.2",
-    "dompurify": "3.5.2",
+    "dompurify": "3.5.3",
     "esbuild": "0.28.2",
     "eslint": "10.17.0",
     "eslint-plugin-import-x": "4.20.5",
@@ -63,7 +63,7 @@
     "jquery": "4.1.0",
     "marked": "18.4.5",
     "prettier": "3.10.3",
-    "sweetalert2": "11.27.1"
+    "sweetalert2": "11.27.2"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
