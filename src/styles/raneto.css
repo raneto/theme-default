@@ -741,6 +741,12 @@ a:hover {
   color: var(--dark-color);
 }
 
+.search .page-title .category-label {
+  color: var(--body-color);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
 .search .page-excerpt {
   color: var(--body-color);
   line-height: 1.7;
