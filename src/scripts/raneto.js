@@ -105,7 +105,7 @@
     }
 
     // Modal: Add Page Confirm
-    $("#add-page-confirm").click(function () {
+    $("#add-page-confirm").on("click", function () {
       let name = $("#page-name").val().trim().replace(/\s+/g, "-");
       if (!name) {
         return;
@@ -140,7 +140,7 @@
     });
 
     // Modal: Delete Page Confirm
-    $("#delete-page-confirm").click(function () {
+    $("#delete-page-confirm").on("click", function () {
       // The page's own file as Raneto names it ("sub/index" on /sub/), or,
       // with a Raneto that doesn't, the page's address, which is URL-encoded
       let file = $(this).attr("data-file");
@@ -175,7 +175,7 @@
     // Add Page
     // Each button carries its folder's path; "" is the top level. Read the
     // attribute itself: .data() would turn a folder such as "2024" into a number
-    $(".add-page").click(function () {
+    $(".add-page").on("click", function () {
       current_category = $(this).attr("data-category") || "";
     });
 
@@ -220,7 +220,7 @@
     });
 
     // Close Edit
-    $(".close-edit").click(function () {
+    $(".close-edit").on("click", function () {
       // Remove the trailing "/edit"
       let the_arr = window.location.href.split("/");
       the_arr.pop();
@@ -240,7 +240,7 @@
     });
 
     // Save Page
-    $(".save-page").click(function () {
+    $(".save-page").on("click", function () {
       let pathname = getRelativePath();
 
       // Remove trailing /edit

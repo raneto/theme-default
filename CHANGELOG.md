@@ -2,6 +2,7 @@
 
 ## Unreleased / v0.9.2
 
+- **[Edit]** Buttons use jQuery .on("click") in place of the deprecated .click()
 - **[Edit]** Remove the unused .form-select styles
 - **[Add]** Dark mode follows the system setting
 - **[Add]** Code blocks follow the system's light or dark setting (highlight.js a11y-light and a11y-dark)
