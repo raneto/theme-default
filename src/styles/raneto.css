@@ -803,14 +803,12 @@ a:hover {
 }
 
 /* Form Controls */
-.form-control,
-.form-select {
+.form-control {
   border: 2px solid var(--border-color);
   padding: 0.75rem 1rem;
 }
 
-.form-control:focus,
-.form-select:focus {
+.form-control:focus {
   border-color: var(--primary-color);
   box-shadow: 0 0 0 0.3rem
     color-mix(in srgb, var(--primary-color) 25%, transparent);
