@@ -40,28 +40,8 @@
             >
           </div>
           <div class="col-auto" id="search-and-login">
-            {{#config.googleoauth}}
-            <div class="float-end">
-              {{#config.authentication}} {{#loggedIn}}
-              <span id="login-username" class="me-2"
-                >{{profile.displayName}}</span
-              >
-              <a
-                id="btnLogout"
-                href="{{config.base_url}}/auth/logout"
-                class="btn btn-info"
-                >{{lang.login.logout}}</a
-              >
-              {{/loggedIn}} {{^loggedIn}}
-              <a
-                id="btnLogin"
-                href="{{config.base_url}}/auth/login"
-                class="btn btn-info ms-2"
-                >{{lang.login.login}}</a
-              >
-              {{/loggedIn}} {{/config.authentication}}
-            </div>
-            {{/config.googleoauth}} {{^config.googleoauth}}
+            {{! Signing in with Google or a password: the same menu, with
+            Google's name for the user and its own addresses }}
             <div class="float-end">
               {{#config.authentication}} {{#loggedIn}}
               <div class="dropdown">
@@ -73,7 +53,7 @@
                   aria-haspopup="true"
                   aria-expanded="false"
                 >
-                  {{username}}
+                  {{#config.googleoauth}}{{profile.displayName}}{{/config.googleoauth}}{{^config.googleoauth}}{{username}}{{/config.googleoauth}}
                 </button>
                 <ul
                   class="dropdown-menu dropdown-menu-end"
@@ -83,7 +63,7 @@
                     <a
                       id="btnLogout"
                       class="dropdown-item"
-                      href="{{config.base_url}}/logout"
+                      href="{{config.base_url}}{{#config.googleoauth}}/auth{{/config.googleoauth}}/logout"
                       >{{lang.login.logout}}</a
                     >
                   </li>
@@ -92,13 +72,12 @@
               {{/loggedIn}} {{^loggedIn}}
               <a
                 id="btnLogin"
-                href="{{config.base_url}}/login"
+                href="{{config.base_url}}{{#config.googleoauth}}/auth{{/config.googleoauth}}/login"
                 class="btn btn-info ms-2"
                 >{{lang.login.login}}</a
               >
               {{/loggedIn}} {{/config.authentication}}
             </div>
-            {{/config.googleoauth}}
 
             <search class="float-end">
               <form class="search-form" action="{{config.base_url}}/">

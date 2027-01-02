@@ -2,6 +2,7 @@
 
 ## Unreleased / v0.9.2
 
+- **[Edit]** Google sign-in uses the same user menu as password sign-in
 - **[Edit]** Pages and the login page share one head partial (partials/head.html)
 - **[Edit]** Search page styles are part of raneto.css, one stylesheet fewer to load
 - **[Edit]** Buttons use jQuery .on("click") in place of the deprecated .click()
