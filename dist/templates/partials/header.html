@@ -11,38 +11,7 @@
     {{#meta.description}}
     <meta name="description" content="{{meta.description}}" />
     {{/meta.description}}
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="{{config.base_url}}/v0.5.0/icons/favicon.ico" />
-    <link
-      rel="icon"
-      href="{{config.base_url}}/v0.5.0/icons/favicon-32x32.png"
-      sizes="32x32"
-      type="image/png"
-    />
-    <link
-      rel="icon"
-      href="{{config.base_url}}/v0.5.0/icons/favicon-16x16.png"
-      sizes="16x16"
-      type="image/png"
-    />
-    <link
-      rel="apple-touch-icon"
-      href="{{config.base_url}}/v0.5.0/icons/apple-touch-icon.png"
-      sizes="180x180"
-    />
-
-    {{^config.rtl_layout}}
-    <link
-      rel="stylesheet"
-      href="{{config.base_url}}/lib/bootstrap/dist/css/bootstrap.min.css"
-    />
-    {{/config.rtl_layout}} {{#config.rtl_layout}}
-    <link rel="stylesheet" href="{{config.base_url}}/styles/raneto.rtl.css" />
-    <link
-      rel="stylesheet"
-      href="{{config.base_url}}/lib/bootstrap/dist/css/bootstrap.rtl.min.css"
-    />
-    {{/config.rtl_layout}}
+    {{> head}}
     {{! Code colors follow the system's light or dark setting }}
     <link
       rel="stylesheet"
@@ -58,13 +27,7 @@
       data-base-url="{{config.base_url}}"
       data-csp-nonce="{{csp_nonce}}"
     ></script>
-    <link
-      rel="stylesheet"
-      href="{{config.base_url}}/lib/sweetalert2/dist/sweetalert2.min.css"
-    />
-    <link rel="stylesheet" href="{{config.base_url}}/styles/raneto.css" />
     <link rel="stylesheet" href="{{config.base_url}}/styles/edit.css" />
-
   </head>
   <body class="{{body_class}}">
     <!-- Header -->
